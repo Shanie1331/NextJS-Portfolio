@@ -35,7 +35,7 @@ export const shippedFor = ["UEFA", "FIFA", "Yahoo", "Yara International", "Orang
 
 export const stats = [
   { value: "10+", label: "years shipping mobile and web" },
-  { value: "8–10", label: "people led as tech lead" },
+  { value: "100+", label: "engineers led across projects" },
   { value: "~50%", label: "app bundle size removed in one re-architecture" },
   { value: "99.9%", label: "crash-free sessions across the apps I have led" },
 ];
@@ -255,7 +255,7 @@ export const quickView = {
   line: "Principal / Lead Mobile Engineer. React Native and Expo first; React, Next.js and Node.js behind them.",
   facts: [
     ["Experience", "10+ years, mobile and web"],
-    ["Leadership", "Tech lead for a team of 8–10"],
+    ["Leadership", "100+ engineers led to date, in teams of 8–10"],
     ["Based in", "Bengaluru, India · remote-friendly"],
     ["Core stack", "React Native · Expo · TypeScript · Next.js · Node.js · SQL"],
   ],
