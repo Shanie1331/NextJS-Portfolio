@@ -10,6 +10,8 @@ module.exports = {
       colors: {
         ink: { DEFAULT: "#06070b", 800: "#0b0d14", 700: "#11141d", 600: "#181c28" },
         line: "rgba(255,255,255,0.09)",
+        // Quiet label text that still clears 4.5:1 contrast on the dark background.
+        dim: "#8490a3",
         glow: { cyan: "#5eead4", blue: "#60a5fa", violet: "#a78bfa" },
       },
       maxWidth: { page: "72rem" },

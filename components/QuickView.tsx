@@ -46,7 +46,7 @@ export default function QuickView({ open, onClose }: { open: boolean; onClose: (
         <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
           {quickView.facts.map(([k, v]) => (
             <div key={k} className="bg-ink-800 px-4 py-3">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">{k}</dt>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">{k}</dt>
               <dd className="mt-1 text-sm text-white">{v}</dd>
             </div>
           ))}

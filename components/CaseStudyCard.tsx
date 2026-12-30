@@ -30,13 +30,13 @@ function Layers({ layers }: { layers: string[][] }) {
 
 export default function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
   return (
-    <article id={study.id} className="card overflow-hidden">
+    <article id={study.id} className="card spotlight overflow-hidden">
       <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
         <div className="p-6 sm:p-9">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="font-mono text-xs text-slate-500">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-xs text-dim">{String(index + 1).padStart(2, "0")}</span>
             <span className="eyebrow !tracking-[0.18em]">{study.tag}</span>
-            <span className="font-mono text-xs text-slate-500">{study.period}</span>
+            <span className="font-mono text-xs text-dim">{study.period}</span>
           </div>
 
           <h3 className="mt-4 font-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
@@ -45,12 +45,12 @@ export default function CaseStudyCard({ study, index }: { study: CaseStudy; inde
           <p className="mt-3 text-slate-400">{study.context}</p>
 
           <div className="mt-7">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">The problem</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">The problem</h4>
             <p className="mt-2 text-slate-300">{study.problem}</p>
           </div>
 
           <div className="mt-7">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">What I decided and built</h4>
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">What I decided and built</h4>
             <ul className="mt-3 space-y-2.5">
               {study.decisions.map((d) => (
                 <li key={d} className="flex gap-3 text-sm leading-relaxed text-slate-300">
@@ -63,7 +63,7 @@ export default function CaseStudyCard({ study, index }: { study: CaseStudy; inde
         </div>
 
         <div className="border-t border-line bg-ink-700/50 p-6 sm:p-9 lg:border-l lg:border-t-0">
-          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">Result</h4>
+          <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">Result</h4>
           <ul className="mt-3 space-y-3">
             {study.results.map((r) => (
               <li key={r} className="flex gap-3 text-[15px] font-medium leading-snug text-white">
@@ -75,7 +75,7 @@ export default function CaseStudyCard({ study, index }: { study: CaseStudy; inde
             ))}
           </ul>
 
-          <h4 className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">Shape of the system</h4>
+          <h4 className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-dim">Shape of the system</h4>
           <div className="mt-3">
             <Layers layers={study.layers} />
           </div>

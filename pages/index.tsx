@@ -2,7 +2,10 @@ import Head from "next/head";
 import { useCallback, useState } from "react";
 import Hero from "../components/Hero";
 import Nav from "../components/Nav";
+import PerfChip from "../components/PerfChip";
+import PerfLab from "../components/PerfLab";
 import QuickView from "../components/QuickView";
+import useSpotlight from "../components/useSpotlight";
 import { Approach, Contact, Experience, Stack, Work } from "../components/Sections";
 import { site } from "../content";
 
@@ -23,6 +26,7 @@ const personSchema = {
 export default function Home() {
   const [quickOpen, setQuickOpen] = useState(false);
   const closeQuick = useCallback(() => setQuickOpen(false), []);
+  useSpotlight();
 
   return (
     <>
@@ -31,6 +35,7 @@ export default function Home() {
         <meta name="description" content={site.description} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href={site.url} />
+        <link rel="preload" as="image" href="/media/phone-demo-poster.webp" type="image/webp" />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content={site.url} />
@@ -58,11 +63,13 @@ export default function Home() {
       <main>
         <Hero />
         <Work />
+        <PerfLab />
         <Approach />
         <Experience />
         <Stack />
         <Contact />
       </main>
+      <PerfChip />
       <QuickView open={quickOpen} onClose={closeQuick} />
     </>
   );

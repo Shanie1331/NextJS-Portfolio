@@ -52,10 +52,17 @@
   .job-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 10.4pt; color: #0b0d14; }
   .job-title em { font-style: normal; font-family: "Inter", sans-serif; font-weight: 500; font-size: 8.9pt; color: #0f766e; }
   .job-date { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; color: #0f766e; background: #ecf7f5; border-radius: 99px; padding: 1.5px 8px; white-space: nowrap; }
-  .eng { margin: 6px 0 0; break-inside: avoid; }
+  .eng { margin: 6px 0 0; }
+  .eng li, .job li, .job-head, .tags { break-inside: avoid; }
+  .job-head { break-after: avoid; }
+  .job > .eng:nth-of-type(n+3) { break-inside: avoid; }
   .eng-title { font-weight: 600; color: #0b0d14; }
   .eng .job-date { background: none; color: #5b6472; padding: 0; }
   .tech { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: #5b6472; margin-top: 1px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px 5px; margin: 3px 0 4px; }
+  .tags span { font-size: 7.5pt; font-weight: 500; color: #134e4a; background: #e6f5f2; border: 1px solid #c5e8e1; border-radius: 4px; padding: 0.5px 6px; }
+  .lead { font-size: 9.6pt; line-height: 1.45; color: #1a1f29; }
+  .lead b { color: #0b0d14; font-weight: 600; }
   .two { display: block; }
   .two > div { flex: 1; }
   .two > div:first-child { flex: 2; }
@@ -87,11 +94,12 @@
 </div>
 
 <h2>Summary</h2>
-<p>Mobile-first engineering lead with 10+ years shipping React Native and Expo apps to the App Store and Play Store, and the React/Next.js web and Node.js/SQL back ends behind them. I take products from architecture to production: re-architected consumer apps at Orange Health and Yara, led an 8–10 person product team, and most recently built a two-sided payments marketplace end to end (two Expo apps, API, admin, website, AWS). Across the apps I have led, crash-free sessions have held at 99.9%.</p>
+<p class="lead">Mobile-first engineering lead with <b>10+ years</b> shipping <b>React Native and Expo</b> apps to the App Store and Play Store, plus the React/Next.js web and Node.js/SQL back ends behind them. I own products from <b>architecture to production</b>: re-architected consumer apps at Orange Health and Yara, led an 8–10 person product team, and most recently built a two-sided payments marketplace end to end. I profile before I optimise, and I treat frame time, bundle size and crash-free rate as product features.</p>
 
 <h2>Core Skills</h2>
 <ul class="skills">
-  <li><b>Mobile</b><i>React Native, Expo (EAS Build / Update / Submit, Expo Router), TypeScript, iOS &amp; Android release management, OTA updates, deep linking, push notifications, Tap to Pay, app profiling, bundle-size reduction</i></li>
+  <li><b>Mobile</b><i>React Native, Expo (EAS Build / Update / Submit, Expo Router), TypeScript, iOS &amp; Android release management, OTA updates, deep linking, push notifications, Tap to Pay</i></li>
+  <li><b>Performance</b><i>Frame-time and thread profiling (JS vs UI thread), startup and bundle-size budgets, memory and re-render analysis, Web Vitals, Lighthouse, crash-free monitoring</i></li>
   <li><b>Web</b><i>React, Next.js (SSR / ISR / SEO), micro-frontends, design systems, Storybook, Web Vitals</i></li>
   <li><b>Back end &amp; data</b><i>Node.js, Express, REST / OpenAPI, GraphQL, PostgreSQL, MySQL, MongoDB, TypeORM, Redis</i></li>
   <li><b>Payments &amp; integrations</b><i>Stripe Connect (payouts, refunds, disputes, webhooks), WhatsApp Business API, Firebase</i></li>
@@ -108,6 +116,7 @@
 
   <div class="eng">
     <div class="job-head"><span class="eng-title">Two-sided booking &amp; payments marketplace (client under NDA)</span><span class="job-date">2025 — 2026</span></div>
+    <div class="tags"><span>Principal engineer, end to end</span><span>2 apps + API + admin + web</span><span>Payments ledger on Stripe Connect</span><span>Zero-downtime deploys</span></div>
     <div class="tech">Expo · React Native · TypeScript · Next.js · Node.js · PostgreSQL · Redis · Stripe Connect · AWS</div>
     <ul>
       <li>Built the platform end to end as the principal engineer: provider and customer Expo apps, Node/TypeScript REST API, admin dashboard and Next.js marketing site, all in production.</li>
@@ -142,6 +151,7 @@
 
 <div class="job">
   <div class="job-head"><span class="job-title">Tech Lead <em>· Orange Health Labs · Bengaluru</em></span><span class="job-date">Sep 2022 — Sep 2023</span></div>
+  <div class="tags"><span>Team of 8–10</span><span>~50% smaller app bundle</span><span>One design system, app + web</span><span>Micro-frontends</span></div>
   <p>Led the consumer product team (8–10 engineers, QA and design) for at-home diagnostics.</p>
   <ul>
     <li>Re-architected the patient React Native app and cut bundle size by roughly half through profiling, code-splitting and dependency clean-up.</li>
@@ -154,6 +164,7 @@
 
 <div class="job">
   <div class="job-head"><span class="job-title">Senior Software Engineer <em>· Yara International · Bengaluru</em></span><span class="job-date">Feb 2020 — Aug 2022</span></div>
+  <div class="tags"><span>Multi-country from one codebase</span><span>App + Node back end re-architecture</span><span>Shared component library</span></div>
   <ul>
     <li>Re-architected the Yara Connect React Native app and its Node back end to serve multiple countries from one codebase.</li>
     <li>Built a shared component library (Storybook) and the loyalty service; integrated Zendesk and RudderStack.</li>
@@ -164,6 +175,7 @@
 
 <div class="job">
   <div class="job-head"><span class="job-title">React Native / React Developer <em>· Sportz Interactive · Mumbai</em></span><span class="job-date">Jul 2018 — Feb 2020</span></div>
+  <div class="tags"><span>6 UEFA products</span><span>FIFA</span><span>Live match-day traffic</span></div>
   <ul>
     <li>Shipped six UEFA products (three React Native apps, three React web apps) and a FIFA web experience for live-match audiences.</li>
     <li>Built fantasy cricket platforms for Yahoo, All Cricket and Dinamalar.</li>

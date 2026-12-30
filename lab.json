@@ -1,0 +1,39 @@
+{
+  "note": "Lighthouse 12, emulated mid-range phone on slow 4G with 4× CPU slowdown. Measured 30 Dec 2026.",
+  "scores": [
+    {
+      "label": "Perf",
+      "value": 98
+    },
+    {
+      "label": "A11y",
+      "value": 100
+    },
+    {
+      "label": "Practices",
+      "value": 100
+    },
+    {
+      "label": "SEO",
+      "value": 100
+    }
+  ],
+  "metrics": [
+    [
+      "First paint",
+      "0.8 s"
+    ],
+    [
+      "Largest paint",
+      "2.4 s"
+    ],
+    [
+      "Blocked time",
+      "0 ms"
+    ],
+    [
+      "Layout shift",
+      "0"
+    ]
+  ]
+}

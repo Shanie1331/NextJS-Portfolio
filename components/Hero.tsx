@@ -1,14 +1,14 @@
-import { hero, site, stats } from "../content";
+import { hero, shippedFor, site, stats } from "../content";
+import CountUp from "./CountUp";
+import HeroScene from "./HeroScene";
 import PhoneMock from "./PhoneMock";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36">
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
-      <div
-        className="pointer-events-none absolute left-1/2 top-[-18rem] -z-10 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-glow-cyan/15 via-glow-blue/10 to-glow-violet/15 blur-3xl"
-        aria-hidden
-      />
+    <section id="top" className="relative isolate overflow-hidden pt-28 sm:pt-36">
+      <HeroScene />
+      {/* Keeps the headline readable over the moving scene. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-ink/65 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/55 lg:to-transparent" aria-hidden />
 
       <div className="mx-auto grid max-w-page items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.25fr_0.75fr]">
         <div>
@@ -23,27 +23,39 @@ export default function Hero() {
               See the work
               <span aria-hidden>↓</span>
             </a>
+            <a href="#performance" className="btn-ghost">
+              Watch it perform
+            </a>
             <a href={`mailto:${site.email}`} className="btn-ghost">
               Email me
             </a>
-            <span className="ml-1 font-mono text-xs text-slate-500">{site.location}</span>
           </div>
+          <p className="mt-5 font-mono text-xs text-dim">{site.location}</p>
         </div>
 
-        <div className="hidden lg:block">
-          <PhoneMock />
-        </div>
+        <PhoneMock />
       </div>
 
       <div className="mx-auto mt-16 max-w-page px-5 sm:px-8">
         <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4" style={{ gap: 1 }}>
           {stats.map((s) => (
-            <div key={s.label} className="bg-ink-800 px-5 py-6 sm:px-7">
-              <dd className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">{s.value}</dd>
+            <div key={s.label} className="bg-ink-800/95 px-5 py-6 sm:px-7">
+              <dd className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                <CountUp value={s.value} />
+              </dd>
               <dt className="mt-2 text-sm leading-snug text-slate-400">{s.label}</dt>
             </div>
           ))}
         </dl>
+
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">Shipped for</p>
+          <ul className="flex flex-wrap items-center gap-x-7 gap-y-2 font-display text-base font-medium text-slate-400">
+            {shippedFor.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

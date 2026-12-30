@@ -1,3 +1,5 @@
+import labData from "./lab.json";
+
 // All copy on the site lives here. Edit this file to change what the page says.
 
 export const site = {
@@ -27,6 +29,9 @@ export const hero = {
   headlineB: "— and keep them there.",
   sub: "Ten years of React Native and Expo, plus the React, Next.js and Node.js systems behind the apps. I design the architecture, write the hard parts, run the release pipeline and lead the team that ships it.",
 };
+
+// Product names only, as plain text. All appear in the experience below.
+export const shippedFor = ["UEFA", "FIFA", "Yahoo", "Yara International", "Orange Health"];
 
 export const stats = [
   { value: "10+", label: "years shipping mobile and web" },
@@ -260,3 +265,15 @@ export const quickView = {
     "Turned per-country forks into one app and back end serving multiple markets.",
   ],
 };
+
+// Lab measurements of the live site. Written by `node scripts/measure.mjs`; null hides the card.
+export const lab: null | { note: string; scores: { label: string; value: number }[]; metrics: string[][] } = labData;
+
+// What the page does to stay fast. Shown next to the live monitor.
+export const underTheHood: string[][] = [
+  ["3D on its own thread", "The Three.js scene runs in a Web Worker on an OffscreenCanvas. It is one draw call, and every point is moved by the vertex shader, so the CPU does no per-frame work."],
+  ["Video with no runtime JavaScript", "The app demo in the phone was rendered ahead of time with Remotion. It is fetched only when the phone scrolls into view."],
+  ["Nothing heavy before first paint", "The page is static HTML. Three.js is not in the main bundle and loads when the browser is idle."],
+  ["Compositor-only motion", "Animations change only transform and opacity, so they never trigger layout and keep running when JavaScript is busy."],
+  ["It adapts to the device", "Fewer points and a lower pixel ratio on phones and low-core machines. Rendering pauses off screen and in background tabs, and reduced-motion settings turn it off."],
+];

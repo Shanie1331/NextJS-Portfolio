@@ -48,13 +48,13 @@ export function Work() {
       </div>
 
       <Reveal className="mt-16">
-        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">More work</h3>
+        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">More work</h3>
       </Reveal>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {otherWork.map((w, i) => {
           const body = (
             <>
-              <p className="font-mono text-[11px] text-slate-500">{w.kind}</p>
+              <p className="font-mono text-[11px] text-dim">{w.kind}</p>
               <h4 className="mt-2 font-display text-lg font-semibold leading-snug text-white">
                 {w.name}
                 {w.href && (
@@ -64,18 +64,18 @@ export function Work() {
                 )}
               </h4>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{w.text}</p>
-              <p className="mt-4 font-mono text-[11px] text-slate-500">{w.stack.join(" · ")}</p>
+              <p className="mt-4 font-mono text-[11px] text-dim">{w.stack.join(" · ")}</p>
             </>
           );
           return (
             <li key={w.name}>
               <Reveal delay={(i % 3) * 70} className="h-full">
                 {w.href ? (
-                  <a href={w.href} target="_blank" rel="noreferrer" className="card card-hover block h-full p-6">
+                  <a href={w.href} target="_blank" rel="noreferrer" className="card card-hover spotlight block h-full p-6">
                     {body}
                   </a>
                 ) : (
-                  <div className="card h-full p-6">{body}</div>
+                  <div className="card spotlight h-full p-6">{body}</div>
                 )}
               </Reveal>
             </li>
@@ -93,7 +93,7 @@ export function Approach() {
         {principles.map((p, i) => (
           <li key={p.title}>
             <Reveal delay={(i % 2) * 80} className="h-full">
-              <div className="card h-full p-7">
+              <div className="card spotlight h-full p-7">
                 <span className="font-mono text-xs text-glow-cyan">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 font-display text-xl font-semibold text-white">{p.title}</h3>
                 <p className="mt-2 leading-relaxed text-slate-400">{p.text}</p>
@@ -115,7 +115,7 @@ export function Experience() {
             <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border border-glow-cyan bg-ink" aria-hidden />
             <Reveal>
               <div className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                <p className="font-mono text-xs leading-7 text-slate-500">{e.period}</p>
+                <p className="font-mono text-xs leading-7 text-dim">{e.period}</p>
                 <div>
                   <h3 className="font-display text-lg font-semibold text-white">{e.role}</h3>
                   <p className="text-sm text-glow-cyan/90">{e.org}</p>
@@ -208,7 +208,7 @@ export function Contact() {
         </div>
       </Reveal>
 
-      <footer className="mt-10 flex flex-col items-center justify-between gap-2 font-mono text-xs text-slate-600 sm:flex-row">
+      <footer className="mt-10 flex flex-col items-center justify-between gap-2 font-mono text-xs text-dim sm:flex-row">
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>

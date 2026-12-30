@@ -73,6 +73,40 @@ body {
   }
 }
 
+/* Cursor spotlight on cards: one delegated listener sets --mx/--my on the hovered card. */
+.spotlight {
+  position: relative;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.09), transparent 60%);
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Phone tilts toward the pointer; the float animation sits on the same element via a wrapper transform. */
+.phone-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.phone-tilt > div {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+/* The scene fades out toward the bottom of the hero. */
+.hero-scene {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
 /* Scroll reveal — only hides content once JS has confirmed it can show it again */
 .js .reveal {
   opacity: 0;
