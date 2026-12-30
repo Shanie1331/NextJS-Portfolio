@@ -21,11 +21,11 @@
   "metrics": [
     [
       "First paint",
-      "1.0 s"
+      "1.1 s"
     ],
     [
       "Largest paint",
-      "1.1 s"
+      "1.6 s"
     ],
     [
       "Blocked time",
