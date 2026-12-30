@@ -1,0 +1,57 @@
+{
+  "series": "React Native + Expo",
+  "tag": "SDK 59",
+  "accent": "violet",
+  "author": "Shashank Malviya",
+  "beats": [
+    {
+      "kind": "hook",
+      "seconds": 4.5,
+      "value": 3,
+      "unit": "weeks",
+      "label": "of beta for Expo SDK 59.",
+      "line": "The cheapest testing time you will get.",
+      "say": "Expo S D K fifty-nine has about three weeks of beta. That is the cheapest testing time you will get."
+    },
+    {
+      "kind": "phone",
+      "seconds": 6.5,
+      "title": "What is in the beta",
+      "chips": [
+        "React Native 0.89.1",
+        "Swift Package Manager by default on new iOS projects",
+        "Expo Modules 2.0 in public beta"
+      ],
+      "say": "In the beta: React Native zero point eight nine. Swift Package Manager by default on new iOS projects. And Expo Modules two point oh, in public beta."
+    },
+    {
+      "kind": "list",
+      "seconds": 7,
+      "title": "My routine for every beta",
+      "items": [
+        "One branch, one upgrade",
+        "A full build for both stores",
+        "Test the 3 flows that make money",
+        "Report what broke"
+      ],
+      "say": "My routine for every beta. One branch, one upgrade. A full build for both stores. Test the three flows that make money. Then report what broke."
+    },
+    {
+      "kind": "text",
+      "seconds": 4.5,
+      "lines": [
+        "Wait for stable and you do the same work later.",
+        "With a deadline attached."
+      ],
+      "say": "Wait for the stable release, and you do the same work later, with a deadline attached."
+    },
+    {
+      "kind": "outro",
+      "seconds": 4.5,
+      "line": "Which SDK 59 change are you testing first?",
+      "next": "More React Native tomorrow",
+      "say": "Which change are you testing first?"
+    }
+  ],
+  "caption": "Expo gave SDK 59 a beta window of about three weeks from 16 December. That is the cheapest testing time you will get.\n\nIn the beta: React Native 0.89.1, Swift Package Manager as the default for new iOS projects, and Expo Modules 2.0 in public beta.\n\nMy routine for every beta: one branch, one upgrade, a full build for both stores, then the three flows that make money. Report what broke while the Expo team is still fixing things.\n\nWhich SDK 59 change are you testing first?"
+}

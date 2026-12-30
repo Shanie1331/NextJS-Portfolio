@@ -1,0 +1,63 @@
+{
+  "series": "Building a startup",
+  "tag": "Day 365",
+  "accent": "cyan",
+  "author": "Shashank Malviya",
+  "beats": [
+    {
+      "kind": "hook",
+      "seconds": 4.5,
+      "value": 9541,
+      "label": "tests passed.",
+      "line": "Minutes later, our app locked out its own users.",
+      "say": "Nine thousand five hundred forty-one tests passed. Minutes later, our app locked out its own users."
+    },
+    {
+      "kind": "text",
+      "seconds": 4.5,
+      "kicker": "The load test",
+      "lines": [
+        "600 checkouts at once.",
+        "One of two servers stopped mid-spike."
+      ],
+      "say": "We ran a load test. Six hundred checkouts at once, with one of our two servers stopped in the middle."
+    },
+    {
+      "kind": "servers",
+      "seconds": 5,
+      "caption": "The bug: each server counted on its own.",
+      "mode": "split",
+      "limit": "120/min",
+      "verdict": "Two servers, double the limit",
+      "say": "It found a real bug. Each server counted rate limits on its own, so two servers meant double the limit."
+    },
+    {
+      "kind": "servers",
+      "seconds": 6,
+      "caption": "The obvious fix: one shared counter.",
+      "mode": "shared",
+      "limit": "120/min for everything",
+      "verdict": "429 Too many requests",
+      "say": "The fix looked obvious: one shared counter. But that merged every screen into one bucket, and the app ran out just by opening."
+    },
+    {
+      "kind": "list",
+      "seconds": 6,
+      "title": "What saved us",
+      "items": [
+        "Rolling deploys, finished 2 hours earlier",
+        "Rolled back with no downtime",
+        "Reverted 41 minutes after the commit"
+      ],
+      "say": "Three things saved us. Rolling deploys, finished two hours earlier. A rollback with no downtime. And a revert, forty-one minutes after the commit."
+    },
+    {
+      "kind": "outro",
+      "seconds": 4.5,
+      "line": "A limit is a number plus the thing it counts.",
+      "next": "Day 366 tomorrow",
+      "say": "A limit is a number, plus the thing it counts. Day three sixty-six tomorrow."
+    }
+  ],
+  "caption": "9,541 tests passed. Minutes after release, our app was locking out its own users.\n\nA load test (600 checkouts at once) found a real bug: each of our two servers counted rate limits on its own. The obvious fix was one shared counter. It passed review and every test. In production it merged every screen into one bucket of 120 requests a minute, and a normal session used that up just by opening the app.\n\nRolling deploys, finished two hours earlier, let us roll back with no downtime. The revert landed 41 minutes after the commit.\n\nA limit is a number plus the thing it counts.\n\nWhat was the last \"obvious fix\" that bit you in production?"
+}
