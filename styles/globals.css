@@ -2,12 +2,99 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-   font-family: sans-serif;
-   color: #444;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: #06070b;
 }
 
-/* //TODO put this in document */
-/* body {
-   background-color: black;
-} */
+body {
+  color: #cbd5e1;
+  background: #06070b;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(94, 234, 212, 0.3);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #5eead4;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  /* Faint engineering grid that fades out toward the bottom of the hero */
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 35%, transparent 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(95deg, #5eead4 0%, #60a5fa 50%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-ink-800/80;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .card-hover {
+    @apply transition duration-300;
+  }
+  .card-hover:hover {
+    border-color: rgba(94, 234, 212, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 60px -30px rgba(94, 234, 212, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-white/[0.03] px-3 py-1 font-mono text-[11px] tracking-wide text-slate-300;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.22em] text-glow-cyan;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ink transition duration-200 hover:bg-glow-cyan;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-slate-200 transition duration-200 hover:border-white/30 hover:bg-white/5;
+  }
+}
+
+/* Scroll reveal — only hides content once JS has confirmed it can show it again */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-pulseDot {
+    animation: none !important;
+  }
+}

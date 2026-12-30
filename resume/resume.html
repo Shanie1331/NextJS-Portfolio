@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Source for public/assets/Shashank_Malviya_Principal_Mobile_Engineer.pdf. Edit here, then re-render with resume/build.sh.
+     Single column, real text, no photo or graphics: this is what applicant-tracking parsers read cleanly. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shashank Malviya — Principal / Lead Mobile Engineer</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.6pt; line-height: 1.42; color: #1a1d23; }
+  body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 23pt; letter-spacing: 0.5px; margin: 0; line-height: 1.1; color: #0b0d12; }
+  .role { font-size: 10.6pt; font-weight: 600; color: #0f5f73; margin: 4px 0 6px; }
+  .contact { font-size: 9pt; color: #444a55; }
+  .contact span + span::before { content: "  ·  "; color: #9aa1ad; }
+  h2 { font-size: 9pt; letter-spacing: 1.6px; text-transform: uppercase; color: #0f5f73; border-bottom: 1px solid #cfd5dd; padding-bottom: 3px; margin: 13px 0 7px; }
+  p { margin: 0 0 5px; }
+  ul { margin: 3px 0 0; padding-left: 15px; }
+  li { margin-bottom: 2.5px; }
+  .job { margin-bottom: 9px; break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job-title { font-weight: 700; font-size: 10.3pt; color: #0b0d12; }
+  .job-date { font-size: 9pt; color: #555c68; white-space: nowrap; }
+  .eng { margin: 7px 0 0; break-inside: avoid; }
+  .eng-title { font-weight: 600; color: #0b0d12; }
+  .tech { font-size: 8.7pt; color: #555c68; }
+  .skills { margin: 0; padding: 0; list-style: none; }
+  .skills li { margin-bottom: 3px; }
+  .skills b { color: #0b0d12; }
+  .two { display: flex; gap: 28px; }
+  .two > div { flex: 1; }
+  .two > div:first-child { flex: 2; }
+</style>
+</head>
+<body>
+
+<h1>Shashank Malviya</h1>
+<p class="role">Principal / Lead Mobile Engineer — React Native &amp; Expo · React · Next.js · Node.js · TypeScript</p>
+<p class="contact">
+  <span>Bengaluru, India (remote-friendly)</span><span>+91 82698 76420</span><span><a href="mailto:shashankm.malviya@gmail.com">shashankm.malviya@gmail.com</a></span><br />
+  <span><a href="https://www.linkedin.com/in/shashank-malviya-developer/">linkedin.com/in/shashank-malviya-developer</a></span><span><a href="https://github.com/Shanie1331">github.com/Shanie1331</a></span><span><a href="https://portfolio.shashank-malviya.diverso.in">portfolio.shashank-malviya.diverso.in</a></span>
+</p>
+
+<h2>Summary</h2>
+<p>Mobile-first engineering lead with 10+ years shipping React Native and Expo apps to the App Store and Play Store, and the React/Next.js web and Node.js/SQL back ends behind them. I take products from architecture to production: re-architected consumer apps at Orange Health and Yara, led an 8–10 person product team, and most recently built a two-sided payments marketplace end to end (two Expo apps, API, admin, website, AWS). Across the apps I have led, crash-free sessions have held at 99.9%.</p>
+
+<h2>Core Skills</h2>
+<ul class="skills">
+  <li><b>Mobile:</b> React Native, Expo (EAS Build / Update / Submit, Expo Router), TypeScript, iOS &amp; Android release management, OTA updates, deep linking, push notifications, Tap to Pay, app profiling, bundle-size reduction</li>
+  <li><b>Web:</b> React, Next.js (SSR / ISR / SEO), micro-frontends, design systems, Storybook, Web Vitals</li>
+  <li><b>Back end &amp; data:</b> Node.js, Express, REST / OpenAPI, GraphQL, PostgreSQL, MySQL, MongoDB, TypeORM, Redis</li>
+  <li><b>Payments &amp; integrations:</b> Stripe Connect (payouts, refunds, disputes, webhooks), WhatsApp Business API, Firebase</li>
+  <li><b>State &amp; async:</b> Redux Toolkit, RTK Query, Redux-Saga, RxJS</li>
+  <li><b>Quality &amp; delivery:</b> Jest, React Testing Library, TDD, GitHub Actions, CircleCI, Fastlane, Docker, AWS (EC2, RDS, S3, CloudFront), Sentry, Mixpanel, RudderStack</li>
+  <li><b>Leadership:</b> team leadership (8–10), architecture reviews, mentoring, Agile delivery, stakeholder and executive communication</li>
+</ul>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="job-head"><span class="job-title">Lead / Principal Engineer, Mobile &amp; Full-stack — Independent Consultant · Remote</span><span class="job-date">Oct 2023 — Present</span></div>
+  <p>Architect and hands-on lead for client products across marketplace payments, trading, IoT and e-commerce.</p>
+
+  <div class="eng">
+    <div class="job-head"><span class="eng-title">Two-sided booking &amp; payments marketplace (client under NDA)</span><span class="job-date">2025 — 2026</span></div>
+    <div class="tech">Expo · React Native · TypeScript · Next.js · Node.js · PostgreSQL · Redis · Stripe Connect · AWS</div>
+    <ul>
+      <li>Built the platform end to end as the principal engineer: provider and customer Expo apps, Node/TypeScript REST API, admin dashboard and Next.js marketing site, all in production.</li>
+      <li>Designed the money flow on Stripe Connect: wallet ledger with holds, releases and disputes, payouts with a bank-transfer fallback, idempotent refunds, tips, and in-person Tap to Pay.</li>
+      <li>Wrote a multi-window availability engine (weekly templates, date overrides, emergency blocks) with versioned, money-safe API contracts so older app builds keep working.</li>
+      <li>Ran production on AWS: Dockerised API behind nginx with rolling zero-downtime deploys, migration to managed PostgreSQL (RDS), S3 → Rekognition moderation → CloudFront media pipeline, Redis rate limiting.</li>
+      <li>Set up CI/CD with GitHub Actions and EAS (build, submit, OTA updates), with typecheck, lint and Jest gates on every push.</li>
+    </ul>
+  </div>
+
+  <div class="eng">
+    <div class="job-head"><span class="eng-title">OTC derivatives &amp; FX spot trading app</span><span class="job-date">2024</span></div>
+    <div class="tech">Expo · React Native · React · Redux Toolkit · RxJS · Tailwind</div>
+    <ul>
+      <li>Built a cross-platform trading app for OTC derivatives and forex spot markets on Expo, with a React web client.</li>
+      <li>Used RxJS to manage live price and order streams so the UI stays responsive under continuous updates.</li>
+    </ul>
+  </div>
+
+  <div class="eng">
+    <div class="job-head"><span class="eng-title">Connected-home HVAC control app (IoT)</span></div>
+    <div class="tech">Expo · React Native · React Native Web · RTK Query · Nx monorepo · Bluetooth / Wi-Fi</div>
+    <ul>
+      <li>Built the cross-platform app homeowners use to control and monitor their home comfort system over Bluetooth and Wi-Fi, sharing one codebase across iOS, Android and web in an Nx monorepo.</li>
+    </ul>
+  </div>
+
+  <div class="eng">
+    <p><span class="eng-title">Also:</span> front-end architecture and delivery for a music collaboration platform (Next.js, TypeScript) and an e-commerce app (React, TypeScript, monorepo).</p>
+  </div>
+</div>
+
+<div class="job">
+  <div class="job-head"><span class="job-title">Tech Lead — Orange Health Labs · Bengaluru</span><span class="job-date">Sep 2022 — Sep 2023</span></div>
+  <p>Led the consumer product team (8–10 engineers, QA and design) for at-home diagnostics.</p>
+  <ul>
+    <li>Re-architected the patient React Native app and cut bundle size by roughly half through profiling, code-splitting and dependency clean-up.</li>
+    <li>Introduced a shared design-system library used by the app and the Next.js patient web app, which moved to a micro-frontend architecture.</li>
+    <li>Set up the CI/CD pipeline and owned App Store and Play Store releases; added feature toggles so releases and launches were decoupled.</li>
+    <li>Improved SEO and Web Vitals on the patient web app alongside feature delivery.</li>
+    <li>Ran sprint planning and enforced test-driven development and code-review standards across the team.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><span class="job-title">Senior Software Engineer — Yara International · Bengaluru</span><span class="job-date">Feb 2020 — Aug 2022</span></div>
+  <ul>
+    <li>Re-architected the Yara Connect React Native app and its Node back end to serve multiple countries from one codebase.</li>
+    <li>Built a shared component library (Storybook) and the loyalty service; integrated Zendesk and RudderStack.</li>
+    <li>Architected the front end of Yara Bodega (React, Next.js, TypeScript) and the micro-frontend Campaign Dashboard with its scheduler service.</li>
+    <li>Led the team while contributing hands-on, and presented findings and solutions to senior executives.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><span class="job-title">React Native / React Developer — Sportz Interactive · Mumbai</span><span class="job-date">Jul 2018 — Feb 2020</span></div>
+  <ul>
+    <li>Shipped six UEFA products (three React Native apps, three React web apps) and a FIFA web experience for live-match audiences.</li>
+    <li>Built fantasy cricket platforms for Yahoo, All Cricket and Dinamalar.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><span class="job-title">UI Developer — Mindtree · Bengaluru</span><span class="job-date">Jun 2017 — Jul 2018</span></div>
+  <p>Responsive, mobile-first UI for Ametek (React, Sitecore).</p>
+</div>
+
+<div class="job">
+  <div class="job-head"><span class="job-title">Front End Developer — Crunk Pvt Ltd · Bhopal</span><span class="job-date">Aug 2016 — Jun 2017</span></div>
+  <p>Client websites; first React and React Native work.</p>
+</div>
+
+<div class="two">
+  <div>
+    <h2>Education</h2>
+    <p><b>Bachelor of Engineering, Information Technology</b><br />Lakshmi Narain College of Technology, Bhopal · 2012 — 2016</p>
+  </div>
+  <div>
+    <h2>Languages</h2>
+    <p>English, Hindi, Marathi</p>
+  </div>
+</div>
+
+</body>
+</html>

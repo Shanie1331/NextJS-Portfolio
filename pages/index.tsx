@@ -1,76 +1,69 @@
-import {
-  GetServerSideProps,
-  GetServerSidePropsContext,
-  GetStaticProps,
-  GetStaticPropsContext,
-  NextPage,
-} from "next";
-import ServiceCard from "../components/ServiceCard";
-import { services } from "../data";
-import { Service } from "../types";
+import Head from "next/head";
+import { useCallback, useState } from "react";
+import Hero from "../components/Hero";
+import Nav from "../components/Nav";
+import QuickView from "../components/QuickView";
+import { Approach, Contact, Experience, Stack, Work } from "../components/Sections";
+import { site } from "../content";
 
-const About: NextPage = () => {
-  // console.log(services);
+const ogImage = `${site.url}/api/og`;
 
-  return (
-    <div className="flex flex-col flex-grow px-6 pt-1 ">
-      <h6 className="my-3 text-base font-medium">
-        Lead Developer/Architect with over 8 years of experience, with a proven
-        track record in both product and service-based organizations. I
-        specialize in React, React Native, and JavaScript, with expertise in
-        project management methodologies like Agile and Scrum. My experience
-        includes optimizing app performance, implementing CI/CD pipelines, and
-        maintaining a 99.5% crash-free session rate. <br />
-        <br />I also have extensive knowledge in UI/UX optimization, A/B
-        testing, and SEO enhancements. I’ve successfully led teams across
-        industries such as Finance (Trading Systems), E-commerce, Healthcare,
-        Agriculture, and Sports, consistently delivering stable, efficient, and
-        user-centric applications.
-      </h6>
-      <div
-        className="flex-grow p-4 mt-5 bg-gray-300 dark:bg-dark-100 "
-        style={{ marginLeft: "-1.5rem", marginRight: "-1.5rem" }}
-      >
-        <div className="grid gap-6 my-3 md:grid-cols-2">
-          {/* children's initial and animate property should be same as the parent during a stagger effect  */}
-          {services.map((service) => (
-            <div
-              className="col-span-2 p-2 bg-gray-200 rounded-lg dark:bg-gray-200 md:col-span-1 "
-              key={service.title}
-            >
-              <ServiceCard service={service} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  sameAs: Object.values(site.links),
+  knowsAbout: ["React Native", "Expo", "React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "Mobile architecture"],
 };
 
-//!called every time  the page refreshed
-// export const getServerSideProps: GetServerSideProps = async (
-//    context: GetServerSidePropsContext
-// ) => {
-//    const res = await fetch('http://localhost:3000/api/services')
-//    const data = await res.json()
-//    console.log(data)
-//    return { props: { services: data.services } }
-// }
+export default function Home() {
+  const [quickOpen, setQuickOpen] = useState(false);
+  const closeQuick = useCallback(() => setQuickOpen(false), []);
 
-//!called only during the build of the project
-//? make sure the server(localhost:3000)[this will receive the request during build] is running on a terminal during the build
-//? also need to change the localhost during the deployment | see the todo
-// https://aude53.medium.com/set-environment-variables-with-next-js-and-vercel-e544c0460a48
+  return (
+    <>
+      <Head>
+        <title>{site.title}</title>
+        <meta name="description" content={site.description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href={site.url} />
 
-// export const getStaticProps: GetStaticProps = async (
-//    context: GetStaticPropsContext
-// ) => {
-//    // console.log(context);
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={site.url} />
+        <meta property="og:title" content={site.title} />
+        <meta property="og:description" content={site.description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={site.title} />
+        <meta name="twitter:description" content={site.description} />
+        <meta name="twitter:image" content={ogImage} />
 
-//    const res = await fetch('http://localhost:3000/api/services')
-//    const { services } = await res.json()
-//    console.log({ services })
-//    return { props: { services: services } }
-// }
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+      </Head>
 
-export default About;
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+      >
+        Skip to work
+      </a>
+
+      <Nav onQuickView={() => setQuickOpen(true)} />
+      <main>
+        <Hero />
+        <Work />
+        <Approach />
+        <Experience />
+        <Stack />
+        <Contact />
+      </main>
+      <QuickView open={quickOpen} onClose={closeQuick} />
+    </>
+  );
+}

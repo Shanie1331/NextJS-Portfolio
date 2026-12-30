@@ -1,27 +1,15 @@
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
+import type { AppProps } from "next/app";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "../styles/globals.css";
 
-import { ThemeProvider } from "next-themes";
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-function MyApp({ Component, pageProps }) {
+export default function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <ThemeProvider attribute="class">
-      <div className="grid grid-cols-12 gap-6 px-5 my-14 lg:mb-0 md:mb-16 sm:px-20 md:px-32 lg:px-36 xl:px-48 ">
-        {/* // do this div style later (after putting the content) */}
-        <div className="h-full col-span-12 p-4 text-base text-center bg-white dark:bg-dark-500 lg:col-span-3 rounded-2xl shadow-custom-light dark:shadow-custom-dark ">
-          {/* //!sidebar */}
-          <Sidebar />
-        </div>
-        <div className="flex flex-col col-span-12 overflow-hidden bg-white shadow-custom-light dark:shadow-custom-dark rounded-2xl lg:col-span-9 dark:bg-dark-500">
-          {/* //!navbar */}
-          <Navbar />
-          {/* //!about */}
-          <Component {...pageProps} />
-        </div>
-      </div>
-    </ThemeProvider>
+    <div className={`${sans.variable} ${display.variable} ${mono.variable} font-sans`}>
+      <Component {...pageProps} />
+    </div>
   );
 }
-
-export default MyApp;

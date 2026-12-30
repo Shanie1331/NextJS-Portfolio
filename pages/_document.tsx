@@ -1,17 +1,16 @@
-import Document, { Html, Head, Main, NextScript } from "next/document";
+import Document, { Head, Html, Main, NextScript } from "next/document";
 
 class MyDocument extends Document {
   render() {
     return (
       <Html lang="en">
         <Head>
-          <link rel="preconnect" href="https://fonts.gstatic.com" />
-          <link
-            href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap"
-            rel="stylesheet"
-          />
+          <meta name="theme-color" content="#06070b" />
+          <link rel="icon" href="/favicon.ico" />
         </Head>
-        <body className="bg-fixed bg-gradient-to-r from-green to-blue-500 dark:from-dark-500 dark:to-dark-700 dark:text-white">
+        <body>
+          {/* Marks the page as script-capable before paint, so scroll-reveal never hides content without JS. */}
+          <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
           <Main />
           <NextScript />
         </body>
