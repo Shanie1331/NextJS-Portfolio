@@ -3,7 +3,7 @@
   "scores": [
     {
       "label": "Perf",
-      "value": 98
+      "value": 100
     },
     {
       "label": "A11y",
@@ -21,11 +21,11 @@
   "metrics": [
     [
       "First paint",
-      "0.8 s"
+      "1.0 s"
     ],
     [
       "Largest paint",
-      "2.4 s"
+      "1.1 s"
     ],
     [
       "Blocked time",
@@ -33,7 +33,7 @@
     ],
     [
       "Layout shift",
-      "0"
+      "0.014"
     ]
   ]
 }

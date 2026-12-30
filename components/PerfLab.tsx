@@ -210,7 +210,7 @@ export default function PerfLab() {
           ))}
         </dl>
         <p className="mt-3 font-mono text-[11px] text-dim">
-          Dashes mean your browser does not expose that reading. Dropped = refreshes missed because a frame ran over 1.5× budget.
+          Dashes mean your browser does not expose that reading. Dropped = refreshes missed because a frame ran over 1.5× budget. Gaps over 400 ms are the browser pausing a hidden or covered window and are not counted.
         </p>
       </Reveal>
 

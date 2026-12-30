@@ -1,7 +1,8 @@
 // Live performance monitor for this page, in the spirit of a mobile perf overlay.
 // Everything here is measured in the visitor's own browser; nothing is simulated.
 
-export const HISTORY = 180; // frames kept per thread for the graphs
+export const HISTORY = 180;
+const PAUSE_MS = 400; // frames kept per thread for the graphs
 
 export type Vitals = { ttfb?: number; fcp?: number; lcp?: number; cls: number; inp?: number };
 
@@ -78,8 +79,10 @@ class PerfMonitor {
     const loop = (now: number) => {
       if (this.last) {
         const delta = now - this.last;
-        // Returning from a hidden tab produces one huge gap; that is not a dropped frame.
-        if (delta < 2000) {
+        // A gap this long is the browser pausing the page (hidden tab, or a window covered by
+        // another one, which Chromium throttles to about one frame a second), not a slow frame.
+        // Real hitches on this page, including the stress test, are far shorter.
+        if (delta < PAUSE_MS) {
           if (this.calib.length < 40) {
             this.calib.push(delta);
             if (this.calib.length === 40) {
@@ -131,7 +134,7 @@ class PerfMonitor {
   pushRender(deltas: number[], mode: "worker" | "main") {
     this.renderMode = mode;
     this.renderAt = performance.now();
-    for (const d of deltas) if (d < 2000) this.render.push(d, this.budget);
+    for (const d of deltas) if (d < PAUSE_MS) this.render.push(d, this.budget);
   }
 
   resetCounters() {
