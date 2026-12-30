@@ -277,3 +277,42 @@ export const underTheHood: string[][] = [
   ["Compositor-only motion", "Animations change only transform and opacity, so they never trigger layout and keep running when JavaScript is busy."],
   ["It adapts to the device", "Fewer points and a lower pixel ratio on phones and low-core machines. Rendering pauses off screen and in background tabs, and reduced-motion settings turn it off."],
 ];
+
+// The mobile delivery lifecycle shown in the hero: eight stages on one track, then the two release lanes
+// and what happens once a release is live.
+type Stage = { phase: string; name: string; detail: string; tools?: string; tags?: string[] };
+export const pipeline: { title: string; note: string; stages: Stage[]; lanes: Stage[] } = {
+  title: "Mobile delivery lifecycle",
+  note: "one codebase · two platforms · two release lanes",
+  stages: [
+    { phase: "Plan", name: "Scope & architecture", detail: "Spec, API contract and the risky parts settled before code." },
+    { phase: "Develop", name: "One codebase", detail: "TypeScript, React Native and Expo, shared across platforms.", tags: ["iOS", "Android"] },
+    { phase: "Review", name: "Pull request", detail: "Small changes, read by a peer before they merge." },
+    { phase: "Merge", name: "Trunk commit", detail: "Lands on main behind a feature flag, easy to revert." },
+    { phase: "Integrate", name: "CI gates", detail: "Typecheck, lint and test suites on every push.", tools: "GitHub Actions · Jest" },
+    { phase: "Build", name: "Signed binaries", detail: "iOS and Android builds cut by the pipeline, never by hand.", tools: "EAS Build · Fastlane" },
+    { phase: "Verify", name: "Device QA", detail: "Automated suites pass, then QA on real devices." },
+    { phase: "Preview", name: "Release candidate", detail: "Internal build to stakeholders for sign-off.", tools: "TestFlight · Play internal" },
+  ],
+  lanes: [
+    {
+      phase: "Release · over the air",
+      name: "OTA update",
+      detail: "For JavaScript and asset changes. No store review, live in minutes, rolled back just as fast.",
+      tools: "EAS Update",
+    },
+    {
+      phase: "Release · native",
+      name: "Store release",
+      detail: "For native code and SDK changes. Signed builds submitted to both stores and rolled out in phases.",
+      tools: "EAS Submit",
+      tags: ["App Store", "Google Play"],
+    },
+    {
+      phase: "Operate",
+      name: "Production watch",
+      detail: "Crash-free rate, errors and usage tracked per release. What production shows feeds the next plan.",
+      tools: "Sentry · Mixpanel",
+    },
+  ],
+};

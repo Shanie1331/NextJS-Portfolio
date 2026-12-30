@@ -2,6 +2,7 @@ import { hero, shippedFor, site, stats } from "../content";
 import CountUp from "./CountUp";
 import HeroScene from "./HeroScene";
 import PhoneMock from "./PhoneMock";
+import Pipeline from "./Pipeline";
 
 export default function Hero() {
   return (
@@ -37,7 +38,8 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto mt-16 max-w-page px-5 sm:px-8">
-        <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4" style={{ gap: 1 }}>
+        <Pipeline />
+        <dl className="mt-4 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4" style={{ gap: 1 }}>
           {stats.map((s) => (
             <div key={s.label} className="bg-ink-800/95 px-5 py-6 sm:px-7">
               <dd className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
