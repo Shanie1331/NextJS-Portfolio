@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- An open letter on how I work, in the résumé's style. Re-render with: sh resume/build.sh letter
+     It describes the work and how I do it. It deliberately says nothing about looking for a role. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shashank Malviya — How I work</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  /* Full-bleed dark header on page one; normal top margin on later pages. */
+  @page { size: A4; margin: 0; }
+  @page :first { margin-top: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 8.9pt; line-height: 1.42; color: #232833; }
+  body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { padding: 0 14mm; }
+
+  header { background: #0b0d14; color: #fff; padding: 11mm 14mm 0; }
+  h1 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 27pt; letter-spacing: -0.6px; margin: 0; line-height: 1.05; }
+  .role { font-family: "JetBrains Mono", monospace; font-size: 7.9pt; letter-spacing: 0.9px; text-transform: uppercase; color: #5eead4; margin: 7px 0 0; }
+  .role b { color: #cbd5e1; font-weight: 400; }
+  .contact { display: flex; flex-wrap: wrap; gap: 3px 16px; margin: 9px 0 0; padding-bottom: 9mm; font-size: 8.5pt; color: #cbd5e1; }
+  .contact span { white-space: nowrap; }
+  .bar { height: 3px; margin: 0 -14mm; background: linear-gradient(90deg, #5eead4, #60a5fa 50%, #a78bfa); }
+
+  .stats { display: flex; margin: 6mm 0 0; border: 1px solid #dfe5ec; border-radius: 8px; overflow: hidden; }
+  .stats div { flex: 1; padding: 7px 11px 8px; border-left: 1px solid #dfe5ec; }
+  .stats div:first-child { border-left: 0; }
+  .stats b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 15pt; font-weight: 700; color: #0f766e; line-height: 1.15; }
+  .stats span { font-size: 7.7pt; color: #5b6472; line-height: 1.25; display: block; }
+
+  h2 { display: flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; color: #0b0d14; margin: 12px 0 6px; }
+  h2::before { content: ""; width: 16px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #14b8a6, #6366f1); }
+  h2::after { content: ""; flex: 1; height: 1px; background: #dfe5ec; }
+
+  p { margin: 0 0 4px; }
+  ul { margin: 3px 0 0; padding-left: 13px; }
+  li { margin-bottom: 2px; }
+  li::marker { color: #14b8a6; }
+
+  .skills { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 39mm 1fr; gap: 2.5px 8px; }
+  .skills li { display: contents; }
+  .skills b { font-weight: 600; color: #0b0d14; }
+  .skills i { font-style: normal; color: #3a4150; }
+
+  .job { position: relative; margin: 0 0 8px; padding-left: 13px; border-left: 1.5px solid #dfe5ec; break-inside: avoid; }
+  .job::before { content: ""; position: absolute; left: -4.5px; top: 4px; width: 7px; height: 7px; border-radius: 50%; background: #fff; border: 1.5px solid #14b8a6; }
+  .job.long { break-inside: auto; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 10.4pt; color: #0b0d14; }
+  .job-title em { font-style: normal; font-family: "Inter", sans-serif; font-weight: 500; font-size: 8.9pt; color: #0f766e; }
+  .job-date { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; color: #0f766e; background: #ecf7f5; border-radius: 99px; padding: 1.5px 8px; white-space: nowrap; }
+  .eng { margin: 6px 0 0; }
+  .eng li, .job li, .job-head, .tags { break-inside: avoid; }
+  .job-head { break-after: avoid; }
+  .job > .eng:nth-of-type(n+3) { break-inside: avoid; }
+  .eng-title { font-weight: 600; color: #0b0d14; }
+  .eng .job-date { background: none; color: #5b6472; padding: 0; }
+  .tech { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: #5b6472; margin-top: 1px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px 5px; margin: 3px 0 4px; }
+  .tags span { font-size: 7.5pt; font-weight: 500; color: #134e4a; background: #e6f5f2; border: 1px solid #c5e8e1; border-radius: 4px; padding: 0.5px 6px; }
+  .lead { font-size: 9.6pt; line-height: 1.45; color: #1a1f29; }
+  .lead b { color: #0b0d14; font-weight: 600; }
+  .two { display: block; }
+  .two > div { flex: 1; }
+  .two > div:first-child { flex: 2; }
+
+  /* The letter: one page, wider measure and larger text than the résumé. */
+  .letter { padding: 9mm 14mm 0; font-size: 10.2pt; line-height: 1.58; color: #232833; }
+  .letter p { margin: 0 0 9px; }
+  .letter .kicker { font-family: "JetBrains Mono", monospace; font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; color: #0f766e; margin-bottom: 4px; }
+  .letter h3 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 17pt; letter-spacing: -0.3px; line-height: 1.2; color: #0b0d14; margin: 0 0 11px; }
+  .letter b { color: #0b0d14; font-weight: 600; }
+  .letter ul { margin: 0 0 9px; padding-left: 15px; }
+  .letter li { margin-bottom: 3px; }
+  .letter .stats { margin: 4px 0 13px; }
+  .sign { margin-top: 14px; font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 11.5pt; color: #0b0d14; }
+  .sign span { display: block; font-family: "Inter", sans-serif; font-weight: 400; font-size: 8.8pt; color: #5b6472; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Shashank Malviya</h1>
+  <p class="role">Principal / Lead Mobile Engineer <b>· React Native &amp; Expo · React · Next.js · Node.js · TypeScript</b></p>
+  <p class="contact">
+    <span>Bengaluru, India</span>
+    <span><a href="mailto:shashankm.malviya@gmail.com">shashankm.malviya@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/shashank-malviya-developer/">linkedin.com/in/shashank-malviya-developer</a></span>
+    <span><a href="https://portfolio.shashank-malviya.diverso.in">portfolio.shashank-malviya.diverso.in</a></span>
+  </p>
+  <div class="bar"></div>
+</header>
+
+<div class="letter">
+  <p class="kicker">An open letter</p>
+  <h3>How I work, and what I am useful for</h3>
+
+  <p>Hello. This is a short note for teams and founders who are deciding whether we should build something together. It says what I do, how I go about it, and where I tend to help most.</p>
+
+  <p>I have spent <b>ten years shipping React Native and Expo apps</b> to the App Store and Play Store, along with the React and Next.js web apps and the Node.js back ends behind them. I am most useful when I can own a product from <b>architecture to production</b>: decide how it is put together, write the hard parts, run the release pipeline and lead the people who ship it.</p>
+
+  <div class="stats">
+    <div><b>10+</b><span>years shipping mobile and web</span></div>
+    <div><b>8–10</b><span>people led as tech lead</span></div>
+    <div><b>~50%</b><span>app bundle size removed in one re-architecture</span></div>
+    <div><b>99.9%</b><span>crash-free sessions across apps I have led</span></div>
+  </div>
+
+  <p>Some of that in practice. At Orange Health I led the consumer product team and re-architected the patient app, which cut its bundle size by roughly half. At Yara I rebuilt an app and its back end so that one codebase serves several countries. Most recently I built a two-sided booking and payments marketplace end to end for a client under NDA: two Expo apps, the API, the admin dashboard and the website, with the money flow on Stripe Connect.</p>
+
+  <p><b>I work from evidence.</b> I profile before I optimise, and it is not unusual to find me reading metrics and logs to understand what a piece of software is really doing. I treat frame time, bundle size and crash-free rate as product features, with budgets, because users feel them long before they can name them. I hold strong opinions on architecture, and I hold them loosely: a good measurement changes my mind quickly.</p>
+
+  <p><b>Leading is mostly communication.</b> A large share of the job is making sure engineers, designers and stakeholders are solving the same problem. I keep releases boring through tests, code review, continuous integration and feature toggles, so that shipping a build and launching a feature are separate decisions. I explain trade-offs in plain language, to engineers and to executives.</p>
+
+  <p>The situations where I usually make the biggest difference:</p>
+  <ul>
+    <li>An app that has grown slow, heavy or fragile and needs re-architecting without stopping delivery.</li>
+    <li>A product that has to go from an idea to both stores, with the web and back end that it depends on.</li>
+    <li>A team that needs a dependable release process: CI gates, signed builds, over-the-air updates and store submissions.</li>
+  </ul>
+
+  <p>My portfolio is itself a working demo. It shows a live frame-rate monitor for the main and render threads, and the delivery lifecycle I run. If any of this is close to a problem you have, I am glad to talk it through.</p>
+
+  <p class="sign">Shashank Malviya<span>shashankm.malviya@gmail.com · portfolio.shashank-malviya.diverso.in</span></p>
+</div>
+
+</body>
+</html>
