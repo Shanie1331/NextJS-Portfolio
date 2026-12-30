@@ -1,8 +1,8 @@
 // Live performance monitor for this page, in the spirit of a mobile perf overlay.
 // Everything here is measured in the visitor's own browser; nothing is simulated.
 
-export const HISTORY = 180;
-const PAUSE_MS = 400; // frames kept per thread for the graphs
+export const HISTORY = 180; // frames kept per thread for the graphs
+const PAUSE_MS = 400; // a longer gap means the browser paused the page
 
 export type Vitals = { ttfb?: number; fcp?: number; lcp?: number; cls: number; inp?: number };
 
