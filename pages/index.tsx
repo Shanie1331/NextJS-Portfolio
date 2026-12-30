@@ -2,7 +2,7 @@ import Head from "next/head";
 import { useCallback, useState } from "react";
 import Hero from "../components/Hero";
 import Nav from "../components/Nav";
-import PerfChip from "../components/PerfChip";
+import PerfDock from "../components/PerfDock";
 import PerfLab from "../components/PerfLab";
 import QuickView from "../components/QuickView";
 import useSpotlight from "../components/useSpotlight";
@@ -69,7 +69,7 @@ export default function Home() {
         <Stack />
         <Contact />
       </main>
-      <PerfChip />
+      <PerfDock />
       <QuickView open={quickOpen} onClose={closeQuick} />
     </>
   );

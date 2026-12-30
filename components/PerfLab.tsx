@@ -6,10 +6,11 @@ import Reveal from "./Reveal";
 const fmt = (n: number | undefined, digits = 0, unit = "") => (n === undefined || Number.isNaN(n) ? "—" : `${n.toFixed(digits)}${unit}`);
 
 /** Frame-time bars for one thread. Bars over budget turn amber, badly over turn red. */
-function drawTrack(canvas: HTMLCanvasElement, buf: Float32Array, idx: number, budget: number) {
+export function drawTrack(canvas: HTMLCanvasElement, buf: Float32Array, idx: number, budget: number) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
+  if (!w || !h) return;
   if (canvas.width !== w * dpr) {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
@@ -160,7 +161,8 @@ export default function PerfLab() {
       </Reveal>
 
       <Reveal className="mt-10">
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2" data-perf-slots>
+          <div className="perf-slot" data-perf-slot="main">
           <ThreadPanel
             title="Main thread"
             note="JavaScript, layout and React. The web's version of the JS thread."
@@ -168,6 +170,8 @@ export default function PerfLab() {
             canvasRef={mainCanvas}
             hz={hz}
           />
+          </div>
+          <div className="perf-slot" data-perf-slot="render">
           <ThreadPanel
             title="Render thread"
             note={renderNote}
@@ -175,6 +179,7 @@ export default function PerfLab() {
             canvasRef={renderCanvas}
             hz={hz}
           />
+          </div>
         </div>
       </Reveal>
 
