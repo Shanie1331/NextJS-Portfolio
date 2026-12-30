@@ -122,7 +122,7 @@ export default function PerfDock() {
             href="#performance"
             ref={(el) => (minis.current[key] = el)}
             className="perf-mini block w-[6.5rem] overflow-hidden rounded-xl border border-line bg-ink-800/85 backdrop-blur transition-colors hover:border-white/30 lg:w-44"
-            aria-label={`${label} thread: ${fps ? `${fps} frames per second, ${s?.dropped ?? 0} dropped` : "paused"}. Open the performance monitor.`}
+            title="Open the performance monitor"
           >
             <div className="flex items-baseline justify-between px-2.5 pb-1.5 pt-2 lg:pb-0">
               <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-dim">{label}</span>

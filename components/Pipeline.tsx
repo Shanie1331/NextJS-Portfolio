@@ -14,11 +14,8 @@ const Tags = ({ tags }: { tags?: string[] }) =>
 
 /** A name that brightens when the pulse reaches its stage. */
 const Name = ({ children }: { children: string }) => (
-  <p className="relative mt-1 font-display text-sm font-semibold text-slate-300">
+  <p data-text={children} className="pipe-name relative mt-1 font-display text-sm font-semibold text-slate-300">
     {children}
-    <span className="pipe-glow absolute inset-0 text-white" aria-hidden>
-      {children}
-    </span>
   </p>
 );
 
